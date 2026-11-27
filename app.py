@@ -97,9 +97,33 @@ else:
                 "As duas alternativas são equivalentes em valor presente nesta simulação.")
     st.markdown(f'<div class="recommend"><small>RECOMENDAÇÃO VALORA</small><h3>{winner}</h3><div>{rationale}</div></div>', unsafe_allow_html=True)
     a,b,c = st.columns(3)
+    st.markdown("""
+<style>
+div[data-testid="stMetricDelta"] {
+    background-color: #10271F !important;
+    border: 1px solid #1B6B50 !important;
+    border-radius: 20px !important;
+    padding: 4px 10px !important;
+    color: #D8E9E1 !important;
+}
+
+div[data-testid="stMetricDelta"] span {
+    color: #D8E9E1 !important;
+}
+
+div[data-testid="stMetricDelta"] svg {
+    fill: #19A878 !important;
+}
+</style>
+""", unsafe_allow_html=True)
     a.metric("Preço à vista", money(cash))
-    b.metric("Total nominal parcelado", money(nominal), delta=f"Diferença nominal: {money(nominal-cash)}", delta_color="off")
-    c.metric("Valor presente do parcelamento", money(pv), delta=f"Diferença vs. à vista: {money(pv-cash)}", delta_color="off")
+b.metric("Total nominal parcelado", money(nominal),
+         delta=f"Diferença nominal: {money(nominal-cash)",
+         delta_color="off")
+
+c.metric("Valor presente do parcelamento", money(pv),
+         delta=f"Diferença vs. à vista: {money(pv-cash)}",
+         delta_color="off")
     st.markdown("### Comparação financeira")
     left,right = st.columns(2)
     with left:
@@ -119,8 +143,22 @@ else:
     st.markdown("### Conclusão")
     st.write(f"**{winner.capitalize()}** — {rationale}")
     if profile.startswith("Pessoa Física"):
-        st.info("A recomendação matemática não substitui a avaliação do seu orçamento. Não comprometa sua reserva de emergência ou despesas essenciais.")
-    else:
+st.markdown("""
+<div style="
+    background-color: #10271F;
+    border: 1px solid #1B6B50;
+    border-left: 4px solid #19A878;
+    border-radius: 10px;
+    padding: 16px 20px;
+    color: #D8E9E1;
+    font-size: 14px;
+    line-height: 1.6;
+">
+    <strong style="color: #19A878;">⚠️ Atenção</strong><br>
+    A recomendação matemática não substitui a avaliação do seu orçamento.
+    Não comprometa sua reserva de emergência ou despesas essenciais.
+</div>
+""", unsafe_allow_html=True)    else:
         st.info("Simulação empresarial simplificada. Avalie caixa, custo de capital, tributos, benefícios fiscais, restrições, riscos de fornecedor e efeitos contábeis antes da decisão.")
     with st.expander("Entenda a metodologia e as premissas"):
         st.write("Cada parcela futura é descontada pela taxa mensal informada e somada à entrada. O valor presente é comparado ao preço à vista. Premissas: parcelas iguais, pagamentos mensais, primeira parcela em um mês, taxa constante e sem custos adicionais. É uma estimativa educacional, não aconselhamento financeiro.")
